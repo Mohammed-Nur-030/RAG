@@ -1,23 +1,52 @@
 from pathlib import Path
 import frontmatter
 
-DATA_DIR=Path('data')
-SKIP_DIR={"images"}
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+SKIP_DIR = {"images", "contribute", "doc-contributor-tools"}  
+MIN_BODY_CHARS = 50
 
 
-k8s_docs={}
-k8s_docs=[]
-for file_path in DATA_DIR.rglob("*.md"):
-    if SKIP_DIR.intersection(file_path.parts):
-        continue
-    doc=frontmatter.load(file_path)
-    
-    k8s_docs.append({
-        "source":str(file_path),
-        "metadata":doc.metadata.get("title"),
-        "content":doc.content,
-        "version":"1.32"
-    })
+def fallback_title(file_path: Path) -> str:
+    # _index.md is a section page: the folder name is its real name (kubeadm_certs/_index.md -> "kubeadm certs")
+    name = file_path.parent.name if file_path.stem == "_index" else file_path.stem
+    return name.replace("_", " ").replace("-", " ")
 
-print(f"Loaded {len(k8s_docs)} documents")
-print(k8s_docs[0])
+
+def load_docs():
+    docs = []
+    skipped_empty = 0
+    missing_title = 0
+
+    for file_path in sorted(DATA_DIR.glob("k8s-docs-*/content/en/docs/**/*.md")):
+        rel = file_path.relative_to(DATA_DIR)  # data/k8s-docs-1.32/... -> k8s-docs-1.32/...
+        if SKIP_DIR.intersection(rel.parts):
+            continue
+
+        doc = frontmatter.load(file_path)
+        if len(doc.content.strip()) < MIN_BODY_CHARS:
+            skipped_empty += 1
+            continue
+
+        meta = doc.metadata
+        if "title" not in meta:
+            missing_title += 1
+
+        docs.append({
+            "source": str(rel),
+            "version": rel.parts[0].removeprefix("k8s-docs-"),  # "k8s-docs-1.32" -> "1.32"
+            "title": meta.get("title") or fallback_title(file_path),
+            "content_type": meta.get("content_type")
+                or ("tool-reference" if "generated" in rel.parts else "unknown"),
+            "content": doc.content,
+        })
+
+    return docs, skipped_empty, missing_title
+
+
+if __name__ == "__main__":
+    docs, skipped_empty, missing_title = load_docs()
+    print(f"Loaded {len(docs)} documents | skipped_empty={skipped_empty} | missing_title={missing_title}")
+
+    samples = [docs[0]] + [d for d in docs if "generated" in d["source"]][:1]
+    for d in samples:
+        print({**d, "content": d["content"][:200]})
