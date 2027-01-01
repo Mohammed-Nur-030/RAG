@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from lib.config import LATEST_VERSION, load_env
 from lib.llm import LLMError
 from lib.pipeline import answer_question, build_searcher, default_settings
+from lib.tracing import setup_tracing
 
 STATE: dict = {}
 
@@ -31,6 +32,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="K8s Docs RAG", version="0.1.0", lifespan=lifespan)
+
+# Tracing: install the provider first, then auto-instrument FastAPI (one span per HTTP request,
+# the parent of rag.answer). /healthz is excluded: probes hit it every 5 s and would bury real traces.
+load_env()
+print(f"tracing: {setup_tracing()}")
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor  # noqa: E402
+FastAPIInstrumentor.instrument_app(app, excluded_urls="healthz")
 
 
 class Query(BaseModel):

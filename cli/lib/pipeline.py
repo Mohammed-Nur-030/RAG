@@ -5,9 +5,14 @@ Used by both the CLI (rag_cli.py) and the API (api.py), so they can never drift 
 import time
 from types import SimpleNamespace
 
+from opentelemetry import trace
+
 from lib.chunk import chunk_all
 from lib.config import LATEST_VERSION
 from lib.ingest import load_docs
+
+# Until setup_tracing() installs a provider, this is OTel's no-op tracer: spans cost ~nothing.
+tracer = trace.get_tracer("k8s-rag.pipeline")
 
 
 def default_settings(**overrides) -> SimpleNamespace:
@@ -73,11 +78,30 @@ def answer_question(searcher, question: str, version: str = LATEST_VERSION, k: i
     from lib.llm import complete
 
     start = time.perf_counter()
-    chunks = searcher.search_docs(question, k, version)
-    retrieve_ms = (time.perf_counter() - start) * 1000
-    system, user = build_prompt(question, chunks, version)
-    result = complete(system, user)
-    check = check_citations(result.text, len(chunks))
+    # One parent span per question. Under FastAPI it becomes a child of the HTTP request span.
+    # The question text is NOT recorded (it could contain user data); only its length.
+    with tracer.start_as_current_span("rag.answer") as span:
+        span.set_attribute("rag.version", version)
+        span.set_attribute("rag.k", k)
+        span.set_attribute("rag.question_chars", len(question))
+
+        with tracer.start_as_current_span("retrieve") as s:
+            chunks = searcher.search_docs(question, k, version)
+            s.set_attribute("rag.sources", len(chunks))
+        retrieve_ms = (time.perf_counter() - start) * 1000
+
+        system, user = build_prompt(question, chunks, version)
+        with tracer.start_as_current_span("generate") as s:   # an LLMError is recorded on this span
+            result = complete(system, user)
+            s.set_attribute("llm.provider", result.provider)
+            s.set_attribute("llm.model", result.model)
+            s.set_attribute("llm.tokens.input", result.input_tokens)
+            s.set_attribute("llm.tokens.output", result.output_tokens)
+
+        check = check_citations(result.text, len(chunks))
+        span.set_attribute("rag.refusal", check["refusal"])
+        span.set_attribute("rag.uncited", check["uncited"])
+        span.set_attribute("rag.cited_count", len(check["cited"]))
     return {
         "answer": result.text,
         "sources": [

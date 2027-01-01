@@ -10,6 +10,8 @@ from lib.pipeline import build_searcher
 
 def main() -> None:
     load_env()   # LLM_PROVIDER, LLM_MODEL, ANTHROPIC_API_KEY from .env (gitignored)
+    from lib.tracing import setup_tracing
+    setup_tracing()  # off unless OTEL_TRACES_EXPORTER=console or OTEL_EXPORTER_OTLP_ENDPOINT is set
     parser = argparse.ArgumentParser(description="Kubernetes docs RAG CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
