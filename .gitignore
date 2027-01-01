@@ -7,3 +7,6 @@ ch-*/
 boot.dev/
 *.md
 
+
+# Job-search notes: never public (explicit, independent of the *.md rule above)
+PROJECT_PLAN.md
