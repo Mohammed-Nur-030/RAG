@@ -1,0 +1,891 @@
+{
+  "strategy": "structured",
+  "chunk_size": 120,
+  "overlap": 20,
+  "k": 5,
+  "split": "dev",
+  "golden_version": "e55b9bf6bd6f",
+  "run_at": "2027-01-01T06:21:41+00:00",
+  "summary": {
+    "hit": 0.8260869565217391,
+    "precision": 0.2739130434782609,
+    "recall": 0.6376811594202898,
+    "mrr": 0.6757246376811594
+  },
+  "questions": [
+    {
+      "id": "q02",
+      "type": "troubleshooting",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "My rollout has been sitting half-finished for ten minutes. How does Kubernetes decide that it has given up?",
+      "primary": "concepts/workloads/controllers/deployment.md",
+      "retrieved": [
+        "concepts/workloads/controllers/deployment.md",
+        "concepts/workloads/management.md",
+        "tutorials/kubernetes-basics/update/update-intro.md",
+        "concepts/workloads/controllers/ttlafterfinished.md",
+        "reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q03",
+      "type": "identifier",
+      "difficulty": "easy",
+      "split": "dev",
+      "question": "What is the difference between maxSurge and maxUnavailable in a rolling update?",
+      "primary": "concepts/workloads/controllers/deployment.md",
+      "retrieved": [
+        "reference/command-line-tools-reference/feature-gates/MaxUnavailableStatefulSet.md",
+        "concepts/workloads/controllers/deployment.md",
+        "reference/kubernetes-api/workload-resources/daemon-set-v1.md",
+        "reference/kubernetes-api/workload-resources/stateful-set-v1.md",
+        "reference/kubernetes-api/workload-resources/deployment-v1.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q05",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do StatefulSet pods keep the same hostname and DNS name after being rescheduled?",
+      "primary": "concepts/workloads/controllers/statefulset.md",
+      "retrieved": [
+        "tutorials/stateful-application/basic-stateful-set.md",
+        "concepts/workloads/controllers/statefulset.md",
+        "concepts/services-networking/dns-pod-service.md",
+        "reference/kubernetes-api/workload-resources/stateful-set-v1.md",
+        "reference/glossary/statefulset.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q08",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I limit how many times a Job retries a failing pod before giving up?",
+      "primary": "concepts/workloads/controllers/job.md",
+      "retrieved": [
+        "concepts/workloads/controllers/job.md",
+        "tasks/job/pod-failure-policy.md",
+        "reference/kubernetes-api/workload-resources/job-v1.md",
+        "reference/command-line-tools-reference/feature-gates/JobPodFailurePolicy.md",
+        "concepts/workloads/pods/disruptions.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q09",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I run a batch task every night at midnight?",
+      "primary": "concepts/workloads/controllers/cron-jobs.md",
+      "retrieved": [
+        "concepts/workloads/controllers/cron-jobs.md",
+        "concepts/workloads/autoscaling.md",
+        "reference/command-line-tools-reference/feature-gates/CronJobTimeZone.md",
+        "reference/kubernetes-api/workload-resources/cron-job-v1.md",
+        "reference/glossary/cronjob.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q10",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Old completed Jobs keep piling up in my cluster. Can they be removed on their own after a while?",
+      "primary": "concepts/workloads/controllers/ttlafterfinished.md",
+      "retrieved": [
+        "concepts/workloads/controllers/job.md",
+        "tasks/job/automated-tasks-with-cron-jobs.md",
+        "tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+        "reference/kubernetes-api/workload-resources/job-v1.md",
+        "reference/command-line-tools-reference/feature-gates/JobTrackingWithFinalizers.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q11",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "I need a setup step, like waiting for a database, to finish before my app container starts. What should I use?",
+      "primary": "concepts/workloads/pods/init-containers.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+        "concepts/workloads/pods/init-containers.md",
+        "tasks/configure-pod-container/configure-pod-initialization.md",
+        "concepts/workloads/management.md",
+        "concepts/workloads/pods/pod-lifecycle.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 0.5
+    },
+    {
+      "id": "q12",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I run a helper container that starts before my main container and keeps running alongside it for the life of the pod?",
+      "primary": "concepts/workloads/pods/sidecar-containers.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+        "concepts/workloads/pods/_index.md",
+        "concepts/workloads/pods/sidecar-containers.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "tasks/configure-pod-container/configure-volume-storage.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q13",
+      "type": "concept",
+      "difficulty": "easy",
+      "split": "dev",
+      "question": "What is the difference between a liveness probe and a readiness probe?",
+      "primary": "concepts/configuration/liveness-readiness-startup-probes.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+        "concepts/workloads/pods/pod-lifecycle.md",
+        "concepts/configuration/liveness-readiness-startup-probes.md",
+        "tutorials/stateful-application/zookeeper.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q14",
+      "type": "troubleshooting",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "My app takes several minutes to boot and keeps getting killed before it is up. How do I stop that?",
+      "primary": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+        "tasks/run-application/delete-stateful-set.md",
+        "tutorials/kubernetes-basics/expose/expose-intro.md",
+        "concepts/containers/container-lifecycle-hooks.md",
+        "concepts/workloads/controllers/deployment.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "id": "q15",
+      "type": "identifier",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What does CrashLoopBackOff mean and how long does Kubernetes wait between restarts?",
+      "primary": "concepts/workloads/pods/pod-lifecycle.md",
+      "retrieved": [
+        "concepts/workloads/pods/pod-lifecycle.md",
+        "reference/config-api/kubelet-config.v1beta1.md",
+        "reference/command-line-tools-reference/feature-gates/KubeletCrashLoopBackOffMax.md",
+        "concepts/containers/images.md",
+        "tasks/debug/debug-application/debug-service.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q16",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I see the logs of a container that crashed and was restarted?",
+      "primary": "tasks/debug/debug-application/debug-running-pod.md",
+      "retrieved": [
+        "tasks/debug/debug-application/debug-running-pod.md",
+        "concepts/cluster-administration/logging.md",
+        "tutorials/stateful-application/zookeeper.md",
+        "concepts/architecture/_index.md",
+        "tasks/access-application-cluster/web-ui-dashboard.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q17",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "My app reads its settings from environment variables. How do I load every key of a ConfigMap as env vars at once?",
+      "primary": "tasks/configure-pod-container/configure-pod-configmap.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-pod-configmap.md",
+        "concepts/configuration/configmap.md",
+        "tasks/manage-kubernetes-objects/kustomization.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "tasks/inject-data-application/define-environment-variable-container.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q18",
+      "type": "troubleshooting",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "I changed a ConfigMap but my pod's environment variables still show the old value. Why?",
+      "primary": "concepts/configuration/configmap.md",
+      "retrieved": [
+        "tutorials/configuration/updating-configuration-via-a-configmap.md",
+        "concepts/configuration/configmap.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "tasks/configure-pod-container/configure-pod-configmap.md",
+        "tasks/inject-data-application/define-environment-variable-container.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q19",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Is the sensitive data I put in Secrets protected at rest out of the box?",
+      "primary": "concepts/configuration/secret.md",
+      "retrieved": [
+        "concepts/security/secrets-good-practices.md",
+        "reference/glossary/secret.md",
+        "concepts/configuration/secret.md",
+        "tasks/administer-cluster/encrypt-data.md",
+        "tasks/configmap-secret/managing-secret-using-config-file.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q20",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "My pod can't fetch its image because the registry requires a login. How do I give it credentials?",
+      "primary": "tasks/configure-pod-container/pull-image-private-registry.md",
+      "retrieved": [
+        "tasks/configure-pod-container/pull-image-private-registry.md",
+        "concepts/containers/images.md",
+        "tasks/administer-cluster/kubelet-credential-provider.md",
+        "reference/kubectl/generated/kubectl_create/kubectl_create_secret_docker-registry.md",
+        "tasks/configure-pod-container/configure-service-account.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q21",
+      "type": "concept",
+      "difficulty": "easy",
+      "split": "dev",
+      "question": "What is the difference between resource requests and limits for CPU and memory?",
+      "primary": "concepts/configuration/manage-resources-containers.md",
+      "retrieved": [
+        "concepts/policy/resource-quotas.md",
+        "concepts/configuration/manage-resources-containers.md",
+        "concepts/policy/limit-range.md",
+        "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+        "tasks/administer-cluster/manage-resources/cpu-default-namespace.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 0.5
+    },
+    {
+      "id": "q22",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What happens when a container uses more memory than its limit?",
+      "primary": "concepts/configuration/manage-resources-containers.md",
+      "retrieved": [
+        "concepts/configuration/manage-resources-containers.md",
+        "tasks/configure-pod-container/assign-memory-resource.md",
+        "concepts/policy/limit-range.md",
+        "tasks/configure-pod-container/resize-container-resources.md",
+        "tasks/administer-cluster/manage-resources/memory-default-namespace.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q23",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Which pods get evicted first when a node runs low on memory?",
+      "primary": "concepts/scheduling-eviction/node-pressure-eviction.md",
+      "retrieved": [
+        "concepts/scheduling-eviction/node-pressure-eviction.md",
+        "tasks/administer-cluster/reserve-compute-resources.md",
+        "tasks/configure-pod-container/assign-memory-resource.md",
+        "concepts/scheduling-eviction/taint-and-toleration.md",
+        "concepts/workloads/pods/pod-qos.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q24",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How can I cap the total CPU and memory that a team's namespace can request?",
+      "primary": "concepts/policy/resource-quotas.md",
+      "retrieved": [
+        "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+        "concepts/policy/resource-quotas.md",
+        "tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+        "tasks/configure-pod-container/resize-container-resources.md",
+        "concepts/policy/limit-range.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q25",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I give containers default CPU and memory requests when they don't specify any?",
+      "primary": "concepts/policy/limit-range.md",
+      "retrieved": [
+        "tasks/configure-pod-container/assign-cpu-resource.md",
+        "tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+        "concepts/policy/node-resource-managers.md",
+        "tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+        "tasks/configure-pod-container/assign-pod-level-resources.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 0.5
+    },
+    {
+      "id": "q26",
+      "type": "identifier",
+      "difficulty": "easy",
+      "split": "dev",
+      "question": "What is the difference between a NodePort and a LoadBalancer Service?",
+      "primary": "concepts/services-networking/service.md",
+      "retrieved": [
+        "reference/kubernetes-api/service-resources/service-v1.md",
+        "reference/command-line-tools-reference/feature-gates/ServiceNodePortStaticSubrange.md",
+        "concepts/services-networking/service.md",
+        "reference/command-line-tools-reference/feature-gates/StableLoadBalancerNodeSet.md",
+        "reference/command-line-tools-reference/feature-gates/ServiceLoadBalancerClass.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q27",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I route HTTP requests to different services based on hostname or URL path?",
+      "primary": "concepts/services-networking/ingress.md",
+      "retrieved": [
+        "tasks/access-application-cluster/access-cluster-services.md",
+        "concepts/services-networking/gateway.md",
+        "concepts/services-networking/ingress.md",
+        "reference/kubernetes-api/service-resources/service-v1.md",
+        "reference/kubectl/generated/kubectl_proxy/_index.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q29",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What DNS name do I use to reach a Service that lives in a different namespace?",
+      "primary": "concepts/services-networking/dns-pod-service.md",
+      "retrieved": [
+        "concepts/overview/working-with-objects/namespaces.md",
+        "tasks/administer-cluster/namespaces.md",
+        "concepts/services-networking/dns-pod-service.md",
+        "concepts/services-networking/service.md",
+        "concepts/workloads/controllers/statefulset.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q30",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What is the difference between a PersistentVolume and a PersistentVolumeClaim?",
+      "primary": "concepts/storage/persistent-volumes.md",
+      "retrieved": [
+        "concepts/storage/persistent-volumes.md",
+        "reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1.md",
+        "reference/command-line-tools-reference/feature-gates/PersistentVolumeLastPhaseTransitionTime.md",
+        "concepts/storage/volumes.md",
+        "reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q31",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How can storage volumes be created automatically when a claim asks for one?",
+      "primary": "concepts/storage/dynamic-provisioning.md",
+      "retrieved": [
+        "concepts/workloads/controllers/statefulset.md",
+        "concepts/storage/persistent-volumes.md",
+        "reference/kubernetes-api/workload-resources/stateful-set-v1.md",
+        "reference/glossary/persistent-volume-claim.md",
+        "reference/command-line-tools-reference/feature-gates/ExpandPersistentVolumes.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 0.5
+    },
+    {
+      "id": "q32",
+      "type": "identifier",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What does the ReadWriteOnce access mode actually allow?",
+      "primary": "concepts/storage/persistent-volumes.md",
+      "retrieved": [
+        "reference/command-line-tools-reference/feature-gates/ReadWriteOncePod.md",
+        "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+        "concepts/storage/volumes.md",
+        "reference/access-authn-authz/rbac.md",
+        "reference/kubernetes-api/authorization-resources/self-subject-access-review-v1.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q33",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I keep ordinary pods off a node reserved for special workloads?",
+      "primary": "concepts/scheduling-eviction/taint-and-toleration.md",
+      "retrieved": [
+        "tasks/administer-cluster/securing-a-cluster.md",
+        "concepts/scheduling-eviction/dynamic-resource-allocation.md",
+        "tasks/administer-cluster/reserve-compute-resources.md",
+        "concepts/policy/node-resource-managers.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q34",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I make a pod run only on nodes that have an SSD?",
+      "primary": "tasks/configure-pod-container/assign-pods-nodes.md",
+      "retrieved": [
+        "tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+        "tasks/configure-pod-container/assign-pods-nodes.md",
+        "tasks/manage-daemon/pods-some-nodes.md",
+        "concepts/workloads/controllers/daemonset.md",
+        "concepts/storage/volumes.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "q36",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "I need to patch the OS on a worker machine. How do I move its workloads off first without breaking things?",
+      "primary": "tasks/administer-cluster/safely-drain-node.md",
+      "retrieved": [
+        "tasks/administer-cluster/kubeadm/kubeadm-upgrade.md",
+        "tutorials/stateful-application/basic-stateful-set.md",
+        "reference/command-line-tools-reference/feature-gates/JobMutableNodeSchedulingDirectives.md",
+        "concepts/workloads/management.md",
+        "tasks/run-application/scale-stateful-set.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q37",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I make sure at least two replicas of my app stay running during node maintenance?",
+      "primary": "tasks/run-application/configure-pdb.md",
+      "retrieved": [
+        "tasks/administer-cluster/safely-drain-node.md",
+        "concepts/workloads/pods/disruptions.md",
+        "tasks/run-application/run-replicated-stateful-application.md",
+        "concepts/workloads/controllers/deployment.md",
+        "concepts/workloads/management.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 0.5
+    },
+    {
+      "id": "q38",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I automatically scale a Deployment based on CPU usage?",
+      "primary": "tasks/run-application/horizontal-pod-autoscale.md",
+      "retrieved": [
+        "concepts/workloads/controllers/deployment.md",
+        "reference/kubectl/generated/kubectl_autoscale/_index.md",
+        "concepts/workloads/autoscaling.md",
+        "tutorials/kubernetes-basics/scale/scale-intro.md",
+        "concepts/workloads/management.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q39",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I stop containers in a pod from running as the root user?",
+      "primary": "tasks/configure-pod-container/security-context.md",
+      "retrieved": [
+        "concepts/security/linux-kernel-security-constraints.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "tasks/configure-pod-container/user-namespaces.md",
+        "tasks/administer-cluster/securing-a-cluster.md",
+        "concepts/security/application-security-checklist.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q40",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I make one namespace reject pods that don't meet the strictest built-in security profile?",
+      "primary": "tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+      "retrieved": [
+        "tasks/configure-pod-container/migrate-from-psp.md",
+        "setup/best-practices/enforcing-pod-security-standards.md",
+        "tutorials/security/ns-level-pss.md",
+        "tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+        "reference/command-line-tools-reference/feature-gates/UserNamespacesPodSecurityStandards.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q41",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I allow an application's service account to list pods in its own namespace?",
+      "primary": "reference/access-authn-authz/rbac.md",
+      "retrieved": [
+        "tutorials/cluster-management/namespaces-walkthrough.md",
+        "tasks/configure-pod-container/configure-service-account.md",
+        "concepts/security/service-accounts.md",
+        "reference/kubectl/_index.md",
+        "reference/command-line-tools-reference/feature-gates/PodShareProcessNamespace.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q42",
+      "type": "troubleshooting",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Why is my namespace stuck in Terminating?",
+      "primary": "tasks/administer-cluster/namespaces.md",
+      "retrieved": [
+        "tasks/administer-cluster/namespaces.md",
+        "concepts/overview/working-with-objects/namespaces.md",
+        "tutorials/cluster-management/namespaces-walkthrough.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "reference/kubernetes-api/cluster-resources/namespace-v1.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q43",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "When I delete a ReplicaSet, what happens to the pods it created?",
+      "primary": "concepts/workloads/controllers/replicaset.md",
+      "retrieved": [
+        "concepts/workloads/controllers/replicaset.md",
+        "tasks/run-application/force-delete-stateful-set-pod.md",
+        "concepts/workloads/controllers/deployment.md",
+        "concepts/workloads/controllers/statefulset.md",
+        "reference/command-line-tools-reference/feature-gates/PodDeletionCost.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "id": "q45",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I take a copy of the cluster's state store so I can restore it after a disaster?",
+      "primary": "tasks/administer-cluster/configure-upgrade-etcd.md",
+      "retrieved": [
+        "tasks/administer-cluster/kubeadm/kubeadm-upgrade.md",
+        "tutorials/stateful-application/basic-stateful-set.md",
+        "tutorials/stateful-application/zookeeper.md",
+        "tasks/administer-cluster/configure-upgrade-etcd.md",
+        "reference/node/kubelet-files.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 0.25
+    },
+    {
+      "id": "q47",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How can I add my own object types to the Kubernetes API?",
+      "primary": "concepts/extend-kubernetes/api-extension/custom-resources.md",
+      "retrieved": [
+        "concepts/overview/working-with-objects/_index.md",
+        "reference/kubectl/quick-reference.md",
+        "concepts/extend-kubernetes/api-extension/custom-resources.md",
+        "reference/using-api/api-concepts.md",
+        "tasks/manage-kubernetes-objects/imperative-command.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q48",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I hardcode a setting into a container's environment directly in the pod spec?",
+      "primary": "tasks/inject-data-application/define-environment-variable-container.md",
+      "retrieved": [
+        "tasks/inject-data-application/define-environment-variable-container.md",
+        "tasks/inject-data-application/environment-variable-expose-pod-information.md",
+        "tasks/configure-pod-container/configure-pod-configmap.md",
+        "reference/kubernetes-api/workload-resources/pod-v1.md",
+        "tasks/inject-data-application/define-interdependent-environment-variables.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q49",
+      "type": "identifier",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "What are the kubelet's default --eviction-hard thresholds?",
+      "primary": "concepts/scheduling-eviction/node-pressure-eviction.md",
+      "retrieved": [
+        "concepts/scheduling-eviction/node-pressure-eviction.md",
+        "reference/config-api/kubelet-config.v1beta1.md",
+        "reference/command-line-tools-reference/kubelet.md",
+        "tasks/administer-cluster/kubelet-config-file.md",
+        "reference/labels-annotations-taints/_index.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q50",
+      "type": "identifier",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "My pod is stuck in ImagePullBackOff. What does that mean?",
+      "primary": "concepts/containers/images.md",
+      "retrieved": [
+        "concepts/containers/images.md",
+        "tasks/debug/debug-cluster/windows.md",
+        "reference/command-line-tools-reference/feature-gates/PVCProtection.md",
+        "reference/command-line-tools-reference/feature-gates/PodDisruptionConditions.md",
+        "tasks/debug/debug-application/debug-pods.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q51",
+      "type": "identifier",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Is the SidecarContainers feature gate enabled by default in 1.32?",
+      "primary": "reference/command-line-tools-reference/feature-gates/SidecarContainers.md",
+      "retrieved": [
+        "tutorials/configuration/pod-sidecar-containers.md",
+        "reference/command-line-tools-reference/feature-gates-removed/index.md",
+        "reference/setup-tools/kubeadm/kubeadm-init.md",
+        "reference/glossary/feature-gates.md",
+        "reference/using-api/deprecation-policy.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q52",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "How do I stop API credentials from being mounted into my pod automatically?",
+      "primary": "tasks/configure-pod-container/configure-service-account.md",
+      "retrieved": [
+        "tasks/configure-pod-container/configure-service-account.md",
+        "concepts/security/security-checklist.md",
+        "concepts/security/service-accounts.md",
+        "concepts/security/application-security-checklist.md",
+        "reference/access-authn-authz/service-accounts-admin.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q53",
+      "type": "how-to",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Walk me through running WordPress with MySQL on persistent storage.",
+      "primary": "tutorials/stateful-application/mysql-wordpress-persistent-volume.md",
+      "retrieved": [
+        "tutorials/stateful-application/mysql-wordpress-persistent-volume.md",
+        "tasks/run-application/run-replicated-stateful-application.md",
+        "tutorials/_index.md",
+        "reference/glossary/persistent-volume.md",
+        "tasks/run-application/run-single-instance-stateful-application.md"
+      ],
+      "hit": 1.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q57",
+      "type": "concept",
+      "difficulty": "normal",
+      "split": "dev",
+      "question": "Can I take a point-in-time copy of a persistent volume's data from inside Kubernetes?",
+      "primary": "concepts/storage/volume-snapshots.md",
+      "retrieved": [
+        "concepts/storage/persistent-volumes.md",
+        "concepts/storage/ephemeral-volumes.md",
+        "tasks/configure-pod-container/configure-persistent-volume-storage.md",
+        "reference/glossary/volume.md",
+        "reference/kubernetes-api/config-and-storage-resources/volume.md"
+      ],
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+file,strategy,chunk_size,overlap,k,split,golden_version,n,hit,precision,recall,mrr,misses,run_at
+bm25-stop-both_structured_175_o20_k5_dev.json,structured,175,20,5,dev,e55b9bf6bd6f,46,0.848,0.261,0.656,0.7,q21 q25 q27 q36 q37 q51 q57,2027-01-01T10:02:50+00:00
+bm25-stop-query_structured_175_o20_k5_dev.json,structured,175,20,5,dev,e55b9bf6bd6f,46,0.826,0.274,0.672,0.696,q21 q25 q27 q36 q37 q39 q51 q57,2027-01-01T10:02:43+00:00
+bm25_structured_175_o20_k5_dev.json,structured,175,20,5,dev,e55b9bf6bd6f,46,0.826,0.248,0.625,0.591,q21 q25 q27 q36 q37 q39 q51 q57,2027-01-01T10:02:36+00:00
+hybrid-stop-query_structured_175_o20_k5_dev.json,structured,175,20,5,dev,e55b9bf6bd6f,46,0.935,0.304,0.754,0.801,q36 q37 q51,2027-01-01T10:11:47+00:00
+hybrid-stop-query_structured_175_o20_k7_dev.json,structured,175,20,7,dev,e55b9bf6bd6f,46,0.957,0.245,0.828,0.805,q36 q37,2027-01-01T10:08:31+00:00
+naive_180_o30_k5_dev.json,naive,180,30,5,dev,e55b9bf6bd6f,46,0.891,0.296,0.703,0.62,q30 q33 q36 q41 q51,2027-01-01T06:08:32+00:00
+structured_120_o20_k5_dev.json,structured,120,20,5,dev,e55b9bf6bd6f,46,0.826,0.274,0.638,0.676,q32 q33 q36 q38 q39 q41 q51 q57,2027-01-01T06:21:41+00:00
+structured_120_o30_k5_dev.json,structured,120,30,5,dev,e55b9bf6bd6f,46,0.848,0.283,0.659,0.658,q32 q33 q36 q38 q41 q51 q57,2027-01-01T06:23:18+00:00
+structured_120_o40_k5_dev.json,structured,120,40,5,dev,e55b9bf6bd6f,46,0.848,0.287,0.667,0.669,q32 q33 q36 q38 q41 q51 q57,2027-01-01T06:24:00+00:00
+structured_150_o20_k5_dev.json,structured,150,20,5,dev,e55b9bf6bd6f,46,0.913,0.274,0.67,0.707,q33 q36 q41 q51,2027-01-01T06:16:21+00:00
+structured_150_o30_k5_dev.json,structured,150,30,5,dev,e55b9bf6bd6f,46,0.891,0.27,0.656,0.701,q33 q36 q38 q41 q51,2027-01-01T06:18:32+00:00
+structured_150_o40_k5_dev.json,structured,150,40,5,dev,e55b9bf6bd6f,46,0.891,0.27,0.656,0.703,q33 q36 q38 q41 q51,2027-01-01T06:19:41+00:00
+structured_160_o20_k5_dev.json,structured,160,20,5,dev,e55b9bf6bd6f,46,0.913,0.278,0.678,0.7,q33 q36 q41 q51,2027-01-01T06:31:03+00:00
+structured_160_o20_k6_dev.json,structured,160,20,6,dev,e55b9bf6bd6f,46,0.935,0.25,0.736,0.704,q33 q36 q51,2027-01-01T06:41:50+00:00
+structured_160_o30_k5_dev.json,structured,160,30,5,dev,e55b9bf6bd6f,46,0.891,0.278,0.674,0.695,q33 q36 q38 q41 q51,2027-01-01T06:30:29+00:00
+structured_160_o40_k5_dev.json,structured,160,40,5,dev,e55b9bf6bd6f,46,0.891,0.274,0.663,0.698,q33 q36 q38 q41 q51,2027-01-01T06:29:48+00:00
+structured_170_o20_k5_dev.json,structured,170,20,5,dev,e55b9bf6bd6f,46,0.913,0.283,0.685,0.681,q33 q36 q41 q51,2027-01-01T06:25:27+00:00
+structured_170_o30_k10_dev.json,structured,170,30,10,dev,e55b9bf6bd6f,46,0.957,0.17,0.819,0.686,q33 q36,2027-01-01T06:42:39+00:00
+structured_170_o30_k5_dev.json,structured,170,30,5,dev,e55b9bf6bd6f,46,0.913,0.291,0.714,0.68,q33 q36 q38 q51,2027-01-01T06:26:03+00:00
+structured_170_o30_k6_dev.json,structured,170,30,6,dev,e55b9bf6bd6f,46,0.913,0.254,0.743,0.68,q33 q36 q38 q51,2027-01-01T06:42:15+00:00
+structured_170_o30_k7_dev.json,structured,170,30,7,dev,e55b9bf6bd6f,46,0.957,0.23,0.783,0.686,q33 q36,2027-01-01T06:42:23+00:00
+structured_170_o30_k8_dev.json,structured,170,30,8,dev,e55b9bf6bd6f,46,0.957,0.201,0.783,0.686,q33 q36,2027-01-01T06:42:30+00:00
+structured_170_o40_k5_dev.json,structured,170,40,5,dev,e55b9bf6bd6f,46,0.913,0.291,0.703,0.68,q33 q36 q38 q41,2027-01-01T06:27:16+00:00
+structured_175_o20_k5_dev.json,structured,175,20,5,dev,e55b9bf6bd6f,46,0.913,0.283,0.685,0.681,q33 q36 q41 q51,2027-01-01T09:53:13+00:00
+structured_175_o20_k7_dev.json,structured,175,20,7,dev,e55b9bf6bd6f,46,0.957,0.224,0.764,0.688,q33 q36,2027-01-01T06:46:55+00:00
+structured_175_o30_k5_dev.json,structured,175,30,5,dev,e55b9bf6bd6f,46,0.913,0.287,0.703,0.68,q33 q36 q38 q51,2027-01-01T06:44:04+00:00
+structured_175_o30_k7_dev.json,structured,175,30,7,dev,e55b9bf6bd6f,46,0.957,0.224,0.764,0.686,q33 q36,2027-01-01T06:45:24+00:00
+structured_180_o0_k15_dev.json,structured,180,0,15,dev,e55b9bf6bd6f,46,0.935,0.116,0.83,0.691,q33 q36 q41,2026-12-31T17:15:49+00:00
+structured_180_o0_k20_dev.json,structured,180,0,20,dev,e55b9bf6bd6f,46,0.935,0.092,0.866,0.691,q33 q36 q41,2026-12-31T17:18:41+00:00
+structured_180_o0_k5_dev.json,structured,180,0,5,dev,e55b9bf6bd6f,46,0.87,0.274,0.667,0.683,q14 q33 q36 q38 q41 q51,2027-01-01T06:08:28+00:00
+structured_180_o0_k8_dev.json,structured,180,0,8,dev,e55b9bf6bd6f,46,0.913,0.201,0.772,0.689,q14 q33 q36 q41,2026-12-31T17:05:37+00:00
+structured_180_o0_k9_dev.json,structured,180,0,9,dev,e55b9bf6bd6f,46,0.913,0.181,0.779,0.689,q14 q33 q36 q41,2026-12-31T17:05:49+00:00
+structured_180_o30_k5_dev.json,structured,180,30,5,dev,e55b9bf6bd6f,46,0.87,0.283,0.685,0.679,q14 q33 q36 q38 q41 q51,2027-01-01T06:10:59+00:00

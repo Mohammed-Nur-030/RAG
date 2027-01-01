@@ -1,9 +1,7 @@
 from pathlib import Path
 import frontmatter
+from lib.config import DATA_DIR, MIN_BODY_CHARS, SKIP_DIR, SKIP_FILES
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-SKIP_DIR = {"images", "contribute", "doc-contributor-tools"}  
-MIN_BODY_CHARS = 50
 
 
 def fallback_title(file_path: Path) -> str:
@@ -20,6 +18,8 @@ def load_docs():
     for file_path in sorted(DATA_DIR.glob("k8s-docs-*/content/en/docs/**/*.md")):
         rel = file_path.relative_to(DATA_DIR)  # data/k8s-docs-1.32/... -> k8s-docs-1.32/...
         if SKIP_DIR.intersection(rel.parts):
+            continue
+        if "/".join(rel.parts[4:]) in SKIP_FILES:  # parts[:4] = k8s-docs-X/content/en/docs
             continue
 
         doc = frontmatter.load(file_path)
@@ -47,6 +47,6 @@ if __name__ == "__main__":
     docs, skipped_empty, missing_title = load_docs()
     print(f"Loaded {len(docs)} documents | skipped_empty={skipped_empty} | missing_title={missing_title}")
 
-    samples = [docs[0]] + [d for d in docs if "generated" in d["source"]][:1]
-    for d in samples:
-        print({**d, "content": d["content"][:200]})
+    # samples = [docs[0]] + [d for d in docs if "generated" in d["source"]][:1]
+    # for d in samples:
+    #     print({**d, "content": d["content"][:200]})
