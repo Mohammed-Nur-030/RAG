@@ -1,0 +1,13 @@
+# A stable name + IP in front of the pods. Pods come and go; the Service stays.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  type: ClusterIP            # reachable only inside the cluster (we'll port-forward to it)
+  selector:
+    app: k8s-rag             # send traffic to pods with this label (must match the pods!)
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}   # the Service's own port
+      targetPort: http                   # the container port (or its name) to forward to

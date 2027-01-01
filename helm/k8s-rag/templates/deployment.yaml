@@ -1,0 +1,56 @@
+# The Deployment keeps `replicas` pods running and replaces them when they die.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}            # the name you give `helm install <name>`
+  labels:
+    app: k8s-rag
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: k8s-rag                     # "the pods I own are the ones labelled app=k8s-rag"
+  template:                            # the pod recipe
+    metadata:
+      labels:
+        app: k8s-rag                   # MUST equal the selector above, or the Deployment
+                                       # is rejected (it would own no pods)
+    spec:
+      securityContext:                 # pod-level: refuse to run as root
+        runAsNonRoot: true
+        runAsUser: 10001               # the UID of appuser from the Dockerfile
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"   # -> k8s-rag:0.1
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000      # where uvicorn listens (the Dockerfile CMD)
+          env:                         # one env var per entry in values.env
+            {{- range $key, $value := .Values.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.secretName }}   # every key in that Secret becomes an env var
+          # READINESS: "can this pod take traffic yet?" While it fails, the Service sends
+          # no requests here. Startup measured at 5 s (D25).
+          readinessProbe:
+            httpGet:
+              path: /healthz           # the health endpoint in api.py
+              port: http               # the port NAME defined above
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          # LIVENESS: "is this pod stuck?" If it fails 3 times in a row, the kubelet restarts
+          # the container. Start it later than readiness so a slow start isn't mistaken
+          # for a hang.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

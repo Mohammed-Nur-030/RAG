@@ -1,0 +1,6 @@
+apiVersion: v2
+name: k8s-rag
+description: Kubernetes docs RAG API (hybrid search + cited answers)
+type: application
+version: 0.1.0        # version of the CHART (bump when the templates change)
+appVersion: "0.1"     # version of the APP image it deploys (informational)

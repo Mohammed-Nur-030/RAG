@@ -1,0 +1,27 @@
+# Settings for the chart. Templates read these as {{ .Values.<path> }}.
+# Numbers come from D25 (measured in Docker).
+
+replicaCount: 1
+
+image:
+  repository: k8s-rag
+  tag: "0.1"               # exactly the tag you built and loaded (k8s-rag:0.1). Never "latest" on kind (see 4.5a)
+  pullPolicy: IfNotPresent # use the local copy in the node; only pull if it's missing
+
+# Plain (non-secret) settings -> environment variables in the pod.
+env:
+  LLM_PROVIDER: anthropic  # no GPU in kind: answers come from Claude Haiku 5.5 (D25)
+
+# The Secret you created in 4.5b. Its keys (ANTHROPIC_API_KEY) become env variables.
+secretName: rag-llm
+
+service:
+  port: 8000
+
+resources:
+  requests:                # what the scheduler reserves for the pod
+    cpu: 250m              # a quarter of a CPU
+    memory: 768Mi          # measured ~585 MiB -> reserve with headroom (D25)
+  limits:
+    memory: 1Gi            # above this the pod is killed (OOMKilled). No CPU limit: throttling
+                           # a CPU limit adds latency for little benefit on a single pod
