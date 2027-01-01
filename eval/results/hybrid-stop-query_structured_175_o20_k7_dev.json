@@ -9,15 +9,15 @@
   "k": 7,
   "split": "dev",
   "golden_version": "9b6473e41351",
-  "run_at": "2027-01-01T11:06:50+00:00",
+  "run_at": "2027-01-01T12:05:47+00:00",
   "summary": {
     "hit": 0.9629629629629629,
     "precision": 0.24603174603174602,
     "recall": 0.8256172839506173,
     "mrr": 0.8123456790123457,
     "wrong_version": 0.0,
-    "p50_ms": 7.8,
-    "p95_ms": 9.4
+    "p50_ms": 8.4,
+    "p95_ms": 11.8
   },
   "questions": [
     {
@@ -36,7 +36,7 @@
         "concepts/workloads/controllers/statefulset.md",
         "setup/production-environment/container-runtimes.md"
       ],
-      "ms": 81.9,
+      "ms": 89.9,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.3333333333333333,
@@ -59,7 +59,7 @@
         "tasks/manage-daemon/update-daemon-set.md",
         "tasks/manage-daemon/rollback-daemon-set.md"
       ],
-      "ms": 9.6,
+      "ms": 9.8,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -82,7 +82,7 @@
         "reference/kubernetes-api/workload-resources/daemon-set-v1.md",
         "tasks/manage-kubernetes-objects/declarative-config.md"
       ],
-      "ms": 7.0,
+      "ms": 7.3,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -105,7 +105,7 @@
         "tasks/administer-cluster/dns-custom-nameservers.md",
         "reference/kubernetes-api/workload-resources/pod-v1.md"
       ],
-      "ms": 9.0,
+      "ms": 9.6,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -128,7 +128,7 @@
         "concepts/workloads/_index.md",
         "tasks/job/indexed-parallel-processing-static.md"
       ],
-      "ms": 8.6,
+      "ms": 8.5,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -151,7 +151,7 @@
         "concepts/architecture/controller.md",
         "tasks/job/coarse-parallel-processing-work-queue.md"
       ],
-      "ms": 9.2,
+      "ms": 8.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -174,7 +174,7 @@
         "concepts/workloads/controllers/cron-jobs.md",
         "concepts/architecture/garbage-collection.md"
       ],
-      "ms": 8.2,
+      "ms": 8.5,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -197,7 +197,7 @@
         "tutorials/kubernetes-basics/deploy-app/deploy-intro.md",
         "reference/glossary/app-container.md"
       ],
-      "ms": 7.6,
+      "ms": 8.6,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.3333333333333333,
@@ -220,7 +220,7 @@
         "tasks/configure-pod-container/configure-volume-storage.md",
         "reference/kubernetes-api/workload-resources/pod-v1.md"
       ],
-      "ms": 8.2,
+      "ms": 11.3,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -243,7 +243,7 @@
         "reference/kubernetes-api/workload-resources/pod-v1.md",
         "tasks/run-application/run-replicated-stateful-application.md"
       ],
-      "ms": 7.3,
+      "ms": 8.4,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 1.0,
@@ -266,7 +266,7 @@
         "concepts/workloads/pods/pod-lifecycle.md",
         "tasks/run-application/run-replicated-stateful-application.md"
       ],
-      "ms": 6.1,
+      "ms": 7.1,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 1.0,
@@ -289,7 +289,7 @@
         "concepts/configuration/liveness-readiness-startup-probes.md",
         "concepts/scheduling-eviction/taint-and-toleration.md"
       ],
-      "ms": 9.4,
+      "ms": 8.5,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -312,7 +312,7 @@
         "concepts/workloads/pods/pod-lifecycle.md",
         "reference/kubectl/generated/kubectl_logs/_index.md"
       ],
-      "ms": 7.1,
+      "ms": 6.8,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 0.75,
@@ -335,7 +335,7 @@
         "concepts/configuration/secret.md",
         "tasks/manage-kubernetes-objects/kustomization.md"
       ],
-      "ms": 7.0,
+      "ms": 7.8,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 1.0,
@@ -358,7 +358,7 @@
         "reference/kubernetes-api/workload-resources/pod-v1.md",
         "tasks/inject-data-application/define-command-argument-container.md"
       ],
-      "ms": 8.0,
+      "ms": 8.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -381,7 +381,7 @@
         "tasks/administer-cluster/decrypt-data.md",
         "concepts/security/windows-security.md"
       ],
-      "ms": 5.8,
+      "ms": 6.6,
       "hit": 1.0,
       "precision": 0.5714285714285714,
       "recall": 1.0,
@@ -404,7 +404,7 @@
         "reference/config-api/kubelet-credentialprovider.v1.md",
         "concepts/configuration/secret.md"
       ],
-      "ms": 8.1,
+      "ms": 7.8,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -427,7 +427,7 @@
         "tasks/configure-pod-container/resize-container-resources.md",
         "concepts/policy/limit-range.md"
       ],
-      "ms": 7.0,
+      "ms": 6.8,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.3333333333333333,
@@ -450,7 +450,7 @@
         "tasks/configure-pod-container/resize-container-resources.md",
         "tasks/configure-pod-container/assign-pod-level-resources.md"
       ],
-      "ms": 8.6,
+      "ms": 8.8,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -473,7 +473,7 @@
         "tasks/administer-cluster/reserve-compute-resources.md",
         "tasks/administer-cluster/memory-manager.md"
       ],
-      "ms": 9.3,
+      "ms": 10.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -496,7 +496,7 @@
         "tasks/configure-pod-container/assign-cpu-resource.md",
         "concepts/configuration/manage-resources-containers.md"
       ],
-      "ms": 7.9,
+      "ms": 8.5,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -542,7 +542,7 @@
         "tutorials/services/connect-applications-service.md",
         "concepts/services-networking/ingress.md"
       ],
-      "ms": 6.4,
+      "ms": 6.5,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -565,7 +565,7 @@
         "reference/kubernetes-api/service-resources/ingress-v1.md",
         "concepts/services-networking/topology-aware-routing.md"
       ],
-      "ms": 7.5,
+      "ms": 8.5,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -588,7 +588,7 @@
         "tasks/administer-cluster/dns-debugging-resolution.md",
         "tasks/debug/debug-application/debug-service.md"
       ],
-      "ms": 8.8,
+      "ms": 9.4,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 1.0,
@@ -634,7 +634,7 @@
         "tasks/administer-cluster/limit-storage-consumption.md",
         "reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1.md"
       ],
-      "ms": 7.1,
+      "ms": 7.4,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 0.6666666666666666,
@@ -657,7 +657,7 @@
         "reference/access-authn-authz/webhook.md",
         "concepts/security/rbac-good-practices.md"
       ],
-      "ms": 7.3,
+      "ms": 7.2,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -680,7 +680,7 @@
         "concepts/scheduling-eviction/pod-priority-preemption.md",
         "concepts/scheduling-eviction/assign-pod-node.md"
       ],
-      "ms": 7.9,
+      "ms": 8.3,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -726,7 +726,7 @@
         "tasks/administer-cluster/kubeadm/adding-linux-nodes.md",
         "concepts/workloads/management.md"
       ],
-      "ms": 7.0,
+      "ms": 7.1,
       "hit": 0.0,
       "precision": 0.0,
       "recall": 0.0,
@@ -749,7 +749,7 @@
         "tutorials/stateful-application/basic-stateful-set.md",
         "concepts/workloads/management.md"
       ],
-      "ms": 7.7,
+      "ms": 7.9,
       "hit": 0.0,
       "precision": 0.0,
       "recall": 0.0,
@@ -772,7 +772,7 @@
         "tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
         "reference/kubectl/quick-reference.md"
       ],
-      "ms": 7.3,
+      "ms": 7.9,
       "hit": 1.0,
       "precision": 0.42857142857142855,
       "recall": 1.0,
@@ -795,7 +795,7 @@
         "reference/kubernetes-api/workload-resources/pod-v1.md",
         "tutorials/stateful-application/zookeeper.md"
       ],
-      "ms": 8.0,
+      "ms": 8.9,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -818,7 +818,7 @@
         "reference/labels-annotations-taints/_index.md",
         "tasks/administer-cluster/securing-a-cluster.md"
       ],
-      "ms": 8.4,
+      "ms": 8.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 0.6666666666666666,
@@ -841,7 +841,7 @@
         "reference/kubernetes-api/authentication-resources/service-account-v1.md",
         "concepts/security/security-checklist.md"
       ],
-      "ms": 8.6,
+      "ms": 9.3,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -864,7 +864,7 @@
         "concepts/services-networking/dns-pod-service.md",
         "concepts/overview/working-with-objects/namespaces.md"
       ],
-      "ms": 7.4,
+      "ms": 8.3,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -887,7 +887,7 @@
         "concepts/configuration/overview.md",
         "concepts/architecture/garbage-collection.md"
       ],
-      "ms": 7.0,
+      "ms": 7.3,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 0.6666666666666666,
@@ -910,7 +910,7 @@
         "reference/glossary/etcd.md",
         "tutorials/stateful-application/zookeeper.md"
       ],
-      "ms": 8.2,
+      "ms": 8.0,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -933,7 +933,7 @@
         "tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
         "concepts/extend-kubernetes/_index.md"
       ],
-      "ms": 8.5,
+      "ms": 9.4,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 0.6666666666666666,
@@ -956,7 +956,7 @@
         "concepts/configuration/secret.md",
         "concepts/configuration/configmap.md"
       ],
-      "ms": 8.2,
+      "ms": 8.9,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -979,7 +979,7 @@
         "tasks/administer-cluster/reserve-compute-resources.md",
         "concepts/scheduling-eviction/taint-and-toleration.md"
       ],
-      "ms": 7.6,
+      "ms": 7.4,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1002,7 +1002,7 @@
         "reference/kubernetes-api/workload-resources/pod-v1.md",
         "concepts/workloads/controllers/job.md"
       ],
-      "ms": 6.2,
+      "ms": 6.7,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -1025,7 +1025,7 @@
         "concepts/workloads/pods/sidecar-containers.md",
         "tasks/administer-cluster/topology-manager.md"
       ],
-      "ms": 6.8,
+      "ms": 6.5,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -1048,7 +1048,7 @@
         "tasks/configure-pod-container/configure-pod-configmap.md",
         "concepts/security/security-checklist.md"
       ],
-      "ms": 8.0,
+      "ms": 8.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1071,7 +1071,7 @@
         "tasks/run-application/run-replicated-stateful-application.md",
         "tutorials/stateless-application/guestbook.md"
       ],
-      "ms": 6.1,
+      "ms": 7.2,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -1094,7 +1094,7 @@
         "concepts/storage/ephemeral-volumes.md",
         "reference/glossary/volume.md"
       ],
-      "ms": 8.3,
+      "ms": 8.8,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 1.0,
@@ -1117,7 +1117,7 @@
         "concepts/cluster-administration/admission-webhooks-good-practices.md",
         "reference/access-authn-authz/admission-controllers.md"
       ],
-      "ms": 8.8,
+      "ms": 13.1,
       "hit": 1.0,
       "precision": 0.14285714285714285,
       "recall": 0.5,
@@ -1140,7 +1140,7 @@
         "reference/using-api/api-concepts.md",
         "reference/command-line-tools-reference/feature-gates.md"
       ],
-      "ms": 6.9,
+      "ms": 7.7,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1163,7 +1163,7 @@
         "reference/command-line-tools-reference/feature-gates/IndexedJob.md",
         "tasks/job/parallel-processing-expansion.md"
       ],
-      "ms": 6.4,
+      "ms": 8.0,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1186,7 +1186,7 @@
         "concepts/scheduling-eviction/node-pressure-eviction.md",
         "tasks/administer-cluster/reserve-compute-resources.md"
       ],
-      "ms": 8.0,
+      "ms": 8.1,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1209,7 +1209,7 @@
         "concepts/scheduling-eviction/node-pressure-eviction.md",
         "tasks/administer-cluster/reserve-compute-resources.md"
       ],
-      "ms": 7.7,
+      "ms": 9.6,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1232,7 +1232,7 @@
         "reference/config-api/kubeadm-config.v1beta3.md",
         "reference/setup-tools/kubeadm/implementation-details.md"
       ],
-      "ms": 6.5,
+      "ms": 8.1,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,
@@ -1255,7 +1255,7 @@
         "reference/config-api/kubeadm-config.v1beta3.md",
         "reference/using-api/deprecation-policy.md"
       ],
-      "ms": 6.9,
+      "ms": 9.5,
       "hit": 1.0,
       "precision": 0.2857142857142857,
       "recall": 1.0,

@@ -1,0 +1,637 @@
+{
+  "retrieval": "hybrid-stop-query_structured_175_o20",
+  "k": 7,
+  "golden_version": "9b6473e41351",
+  "answer_model": "ollama:llama3.2:3b",
+  "judge_model": "anthropic:claude-haiku-5-5",
+  "summary": {
+    "n": 10,
+    "faithfulness": 0.805,
+    "citation_rate": 0.7,
+    "invalid_citation_answers": 0,
+    "mixed_refusal_answers": 1,
+    "refusal_rate": 0.0,
+    "answer_p50_ms": 7759,
+    "avg_tokens": 3673
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "I shipped a bad image version. How do I go back to the version that was running before?",
+      "answer": "To go back to the previous version of the image, you can specify the image's digest in the Deployment. Replace `<image-name>:<tag>` with `<image-name>@<digest>`.\n\nFor example, if your Deployment was using `nginx:1.14.2` and you want to go back to the previous version, you can use `nginx@sha256:45b23dee08af5e43a7fea6c4cf9c25ccf269ee113168c19722f87876677c5cb2`.\n\nThis will ensure that the same code is run every time a container is started with that image name and digest specified, fixing the issue caused by the mix of old and new code.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 8498,
+      "tokens": 3123,
+      "cited": [],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": true,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/deployment.md#22",
+        "k8s-docs-1.32/content/en/docs/tutorials/kubernetes-basics/update/update-intro.md#6",
+        "k8s-docs-1.32/content/en/docs/concepts/containers/images.md#7",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/pod-v1.md#73",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/management.md#10",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/statefulset.md#24",
+        "k8s-docs-1.32/content/en/docs/setup/production-environment/container-runtimes.md#14"
+      ],
+      "score": 0.75,
+      "claims": [
+        {
+          "claim": "To go back to the previous version of the image, you can specify the image's digest in the Deployment.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "Replace `<image-name>:<tag>` with `<image-name>@<digest>`.",
+          "supported": true,
+          "source": 3
+        },
+        {
+          "claim": "An image digest uniquely identifies a specific version of the image, so Kubernetes runs the same code every time it starts a container with that image name and digest specified.",
+          "supported": true,
+          "source": 3
+        },
+        {
+          "claim": "Specifying an image by digest fixes the code that you run so that a change at the registry cannot lead to a mix of versions.",
+          "supported": true,
+          "source": 3
+        },
+        {
+          "claim": "The example uses nginx@sha256:45b23dee08af5e43a7fea6c4cf9c25ccf269ee113168c19722f87876677c5cb2 as a digest-based image reference.",
+          "supported": true,
+          "source": 3
+        },
+        {
+          "claim": "If the Deployment was using nginx:1.14.2, it can be rolled back to the previous version by using the digest-form image.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "Going back to a previous version is done by rolling back to a previous revision of the Deployment that is stable.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "Updates are versioned and you can revert to any previously known state of a Deployment.",
+          "supported": true,
+          "source": 2
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 4062
+    },
+    {
+      "id": "q02",
+      "type": "troubleshooting",
+      "version": "1.32",
+      "question": "My rollout has been sitting half-finished for ten minutes. How does Kubernetes decide that it has given up?",
+      "answer": "Kubernetes decides that a rollout is complete when all replicas associated with the Deployment have been updated to the latest version, and all replicas are available. \n\nHowever, the rollout may not be complete if the availability of replicas changes, but the `Available` condition will be affected instead of the `Progressing` condition.\n\nTo check if a rollout has completed, you can use `kubectl rollout status`. If the rollout completed successfully, `kubectl rollout status` returns a zero exit code.\n\nAdditionally, you can use the `--watch` flag with `kubectl rollout status` to watch the status of the rollout until it's done.\n\nIf a rollout is stuck, you can check the nodes that don't have the DaemonSet pods scheduled on by comparing the output of `kubectl get nodes` and the output of `kubectl get pods -l name=fluentd-elasticsearch -o wide -n kube-system`.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 7080,
+      "tokens": 3643,
+      "cited": [],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": true,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/deployment.md#35",
+        "k8s-docs-1.32/content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status.md#3",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/management.md#11",
+        "k8s-docs-1.32/content/en/docs/reference/kubectl/generated/kubectl_rollout/_index.md#5",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/pod-lifecycle.md#39",
+        "k8s-docs-1.32/content/en/docs/tasks/manage-daemon/update-daemon-set.md#8",
+        "k8s-docs-1.32/content/en/docs/tasks/manage-daemon/rollback-daemon-set.md#3"
+      ],
+      "score": 0.875,
+      "claims": [
+        {
+          "claim": "Kubernetes decides that a rollout is complete when all replicas associated with the Deployment have been updated to the latest version, and all replicas are available.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "The rollout may not be complete if the availability of replicas changes, but the Available condition will be affected instead of the Progressing condition.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "To check if a rollout has completed, you can use kubectl rollout status.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "If the rollout completed successfully, kubectl rollout status returns a zero exit code.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "You can use the --watch flag with kubectl rollout status to watch the status of the rollout until it's done.",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "If a rollout is stuck, you can check the nodes without DaemonSet pods by comparing the output of kubectl get nodes and kubectl get pods -l name=fluentd-elasticsearch -o wide -n kube-system.",
+          "supported": true,
+          "source": 6
+        },
+        {
+          "claim": "Kubernetes gives up on a stalled rollout after a timeout, such as after ten minutes.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "The Progressing condition retains a status of True until a new rollout is initiated.",
+          "supported": true,
+          "source": 1
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 3106
+    },
+    {
+      "id": "q03",
+      "type": "identifier",
+      "version": "1.32",
+      "question": "What is the difference between maxSurge and maxUnavailable in a rolling update?",
+      "answer": "`maxSurge` and `maxUnavailable` are related but distinct fields in a rolling update strategy.\n\n`maxSurge` specifies the maximum number of Pods that can be created over the desired number of Pods during a rolling update. It can be an absolute number (e.g., 5) or a percentage of desired Pods (e.g., 10%). The value cannot be 0 if `maxUnavailable` is 0.\n\n`maxUnavailable` specifies the maximum number of Pods that can be unavailable during an update. It can also be an absolute number (e.g., 5) or a percentage of desired Pods (e.g., 10%). The value cannot be 0 if `maxSurge` is 0.\n\nIn summary, `maxSurge` controls the number of new Pods that can be added during the update, while `maxUnavailable` controls the number of existing Pods that can be unavailable during the update.\n\n[2][3]",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 7759,
+      "tokens": 4505,
+      "cited": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/reference/command-line-tools-reference/feature-gates/MaxUnavailableStatefulSet.md#0",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/deployment.md#53",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/deployment-v1.md#3",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/statefulset.md#23",
+        "k8s-docs-1.32/content/en/docs/tasks/manage-daemon/update-daemon-set.md#9",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/daemon-set-v1.md#3",
+        "k8s-docs-1.32/content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md#36"
+      ],
+      "score": 0.8888888888888888,
+      "claims": [
+        {
+          "claim": "maxSurge specifies the maximum number of Pods that can be created over the desired number of Pods during a rolling update",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "maxSurge can be an absolute number (e.g., 5) or a percentage of desired Pods (e.g., 10%)",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "The value of maxSurge cannot be 0 if maxUnavailable is 0",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "maxUnavailable specifies the maximum number of Pods that can be unavailable during an update",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "maxUnavailable can be an absolute number (e.g., 5) or a percentage of desired Pods (e.g., 10%)",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "The value of maxUnavailable cannot be 0 if maxSurge is 0",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "maxSurge controls the number of new Pods that can be added during the update",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "maxUnavailable controls the number of existing Pods that can be unavailable during the update",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "maxSurge and maxUnavailable are related but distinct fields in a rolling update strategy",
+          "supported": false,
+          "source": 0
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 4894
+    },
+    {
+      "id": "q05",
+      "type": "concept",
+      "version": "1.32",
+      "question": "How do StatefulSet pods keep the same hostname and DNS name after being rescheduled?",
+      "answer": "According to [4] StatefulSet Basics / Pods in a StatefulSet / Using stable network identities, the Pods' ordinals, hostnames, SRV records, and A record names have not changed, but the IP addresses associated with the Pods may have changed. This is why it is important not to configure other applications to connect to Pods in a StatefulSet by the IP address of a particular Pod.\n\nHowever, the StatefulSet guarantees that a given network identity will always map to the same storage identity. This means that the hostname and DNS name of the pods will remain the same even after being rescheduled.\n\nThis is achieved through the use of stable network identities, which are defined as a single stable DNS and hostname. The StatefulSet ensures that this network identity is always mapped to the same storage identity, ensuring that the hostname and DNS name remain consistent even after pod rescheduling.\n\n[4] StatefulSet / StatefulSet {#StatefulSet} | reference/kubernetes-api/workload-resources/stateful-set-v1.md (v1.32)",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 8900,
+      "tokens": 4644,
+      "cited": [
+        4
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/statefulset.md#12",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/stateful-set-v1.md#1",
+        "k8s-docs-1.32/content/en/docs/concepts/services-networking/dns-pod-service.md#9",
+        "k8s-docs-1.32/content/en/docs/tutorials/stateful-application/basic-stateful-set.md#11",
+        "k8s-docs-1.32/content/en/docs/tutorials/stateful-application/zookeeper.md#33",
+        "k8s-docs-1.32/content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md#2",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/pod-v1.md#24"
+      ],
+      "score": 1.0,
+      "claims": [
+        {
+          "claim": "The Pods' ordinals, hostnames, SRV records, and A record names have not changed, but the IP addresses associated with the Pods may have changed.",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "It is important not to configure other applications to connect to Pods in a StatefulSet by the IP address of a particular Pod.",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "The StatefulSet guarantees that a given network identity will always map to the same storage identity.",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "The hostname and DNS name of the pods remain the same even after being rescheduled.",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "Stable network identities are defined as a single stable DNS and hostname.",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "The StatefulSet ensures the network identity is always mapped to the same storage identity, keeping hostname and DNS name consistent after pod rescheduling.",
+          "supported": true,
+          "source": 2
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 3389
+    },
+    {
+      "id": "q08",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "How do I limit how many times a Job retries a failing pod before giving up?",
+      "answer": "To limit how many times a Job retries a failing pod before giving up, you can use the `backoffLimit` field in the Job's `.spec` field.\n\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: example-job\nspec:\n  backoffLimit: 3\n```\n\nThis will set the maximum number of retries for a pod to 3.\n\nAlternatively, you can use the `JobBackoffLimitPerIndex` feature gate to specify the maximal number of pod retries per index in Indexed jobs.\n\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: example-job\nspec:\n  parallelism: 1\n  completions: 1\n  backoffLimitPerIndex: 3\n```\n\nThis will set the maximum number of retries for each index to 3.\n\nNote that the `backoffLimit` field is only available at beta level, as stated in source [3].",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 7011,
+      "tokens": 3469,
+      "cited": [
+        3
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/job.md#22",
+        "k8s-docs-1.32/content/en/docs/tasks/job/pod-failure-policy.md#9",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/job-v1.md#9",
+        "k8s-docs-1.32/content/en/docs/concepts/policy/limit-range.md#5",
+        "k8s-docs-1.32/content/en/docs/reference/command-line-tools-reference/feature-gates/JobBackoffLimitPerIndex.md#0",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/_index.md#2",
+        "k8s-docs-1.32/content/en/docs/tasks/job/indexed-parallel-processing-static.md#4"
+      ],
+      "score": 0.3333333333333333,
+      "claims": [
+        {
+          "claim": "To limit how many times a Job retries a failing pod, use the `backoffLimit` field in the Job's `.spec`.",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "The `JobBackoffLimitPerIndex` feature gate allows specifying the maximal number of pod retries per index in Indexed Jobs.",
+          "supported": true,
+          "source": 5
+        },
+        {
+          "claim": "Setting `backoffLimit: 3` sets the maximum number of retries for a pod to 3.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "The Job field `backoffLimitPerIndex` is used in the spec to set per-index retries.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "Setting `backoffLimitPerIndex: 3` sets the maximum number of retries for each index to 3.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "The `backoffLimit` field is only available at beta level, as stated in source [3].",
+          "supported": false,
+          "source": 0
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 3896
+    },
+    {
+      "id": "q09",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "How do I run a batch task every night at midnight?",
+      "answer": "You can use the `@daily` macro in the CronJob schedule expression to run a batch task every day at midnight. \n\nAccording to [1], the `@daily` macro is equivalent to the cron expression `0 0 * * *`.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 4673,
+      "tokens": 3317,
+      "cited": [
+        1
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/cron-jobs.md#5",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/job.md#6",
+        "k8s-docs-1.32/content/en/docs/tasks/job/automated-tasks-with-cron-jobs.md#1",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/cron-job-v1.md#4",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/_index.md#3",
+        "k8s-docs-1.32/content/en/docs/concepts/architecture/controller.md#2",
+        "k8s-docs-1.32/content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#0"
+      ],
+      "score": 1.0,
+      "claims": [
+        {
+          "claim": "You can use the `@daily` macro in the CronJob schedule expression to run a batch task every day at midnight.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "The `@daily` macro is equivalent to the cron expression `0 0 * * *`.",
+          "supported": true,
+          "source": 1
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 1220
+    },
+    {
+      "id": "q10",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "Old completed Jobs keep piling up in my cluster. Can they be removed on their own after a while?",
+      "answer": "Yes, old completed Jobs can be removed automatically after a while. \n\nAccording to [7] Garbage Collection | concepts/architecture/garbage-collection.md (v1.32), the cluster automatically cleans up resources like completed Jobs.\n\nAdditionally, [2] Automatic Cleanup for Finished Jobs / Cleanup for finished Jobs | concepts/workloads/controllers/ttlafterfinished.md (v1.32) states that you can set the `.spec.ttlSecondsAfterFinished` field of a Job to automatically clean up finished Jobs after a specified time.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 5059,
+      "tokens": 2996,
+      "cited": [
+        2,
+        7
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/job.md#39",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/ttlafterfinished.md#2",
+        "k8s-docs-1.32/content/en/docs/tasks/job/parallel-processing-expansion.md#9",
+        "k8s-docs-1.32/content/en/docs/tasks/job/pod-failure-policy.md#3",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/job-v1.md#15",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/controllers/cron-jobs.md#11",
+        "k8s-docs-1.32/content/en/docs/concepts/architecture/garbage-collection.md#0"
+      ],
+      "score": 1.0,
+      "claims": [
+        {
+          "claim": "Old completed Jobs can be removed automatically after a while.",
+          "supported": true,
+          "source": 7
+        },
+        {
+          "claim": "The cluster automatically cleans up resources like completed Jobs, according to Garbage Collection.",
+          "supported": true,
+          "source": 7
+        },
+        {
+          "claim": "The `.spec.ttlSecondsAfterFinished` field of a Job can be set to automatically clean up finished Jobs after a specified time.",
+          "supported": true,
+          "source": 2
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 1327
+    },
+    {
+      "id": "q11",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "I need a setup step, like waiting for a database, to finish before my app container starts. What should I use?",
+      "answer": "Init containers [1] are used for setup scripts or utilities that run before app containers. They can be used to perform tasks like waiting for a database to be available before starting the app container.\n\nYou can specify init containers in the Pod specification alongside the `containers` array. \n\nExample:\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: my-pod\nspec:\n  containers:\n  - name: app-container\n    image: gcr.io/google-samples/kubernetes-bootcamp:v1\n  initContainers:\n  - name: init-container\n    image: busybox\n    command: [\"sh\", \"-c\", \"sleep 10 && echo 'Database is available'\"]\n```\nIn this example, the `init-container` runs before the `app-container` and waits for 10 seconds before printing \"Database is available\".",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 6837,
+      "tokens": 2968,
+      "cited": [
+        1
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/init-containers.md#0",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/pod-lifecycle.md#13",
+        "k8s-docs-1.32/content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#2",
+        "k8s-docs-1.32/content/en/docs/tasks/run-application/run-replicated-stateful-application.md#6",
+        "k8s-docs-1.32/content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#32",
+        "k8s-docs-1.32/content/en/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro.md#5",
+        "k8s-docs-1.32/content/en/docs/reference/glossary/app-container.md#0"
+      ],
+      "score": 0.5,
+      "claims": [
+        {
+          "claim": "Init containers are used for setup scripts or utilities that run before app containers.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "Init containers can be used to perform tasks like waiting for a database to be available before starting the app container.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "You can specify init containers in the Pod specification alongside the `containers` array.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "The init-container in the example runs before the app-container and waits for 10 seconds before printing \"Database is available\".",
+          "supported": false,
+          "source": 0
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 1360
+    },
+    {
+      "id": "q12",
+      "type": "how-to",
+      "version": "1.32",
+      "question": "How do I run a helper container that starts before my main container and keeps running alongside it for the life of the pod?",
+      "answer": "To run a helper container that starts before your main container and keeps running alongside it for the life of the pod, you can use a sidecar container.\n\nHere is an example of a YAML configuration for a pod with a sidecar container:\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: my-pod\nspec:\n  containers:\n  - name: main-container\n    image: my-image\n  - name: helper-container\n    image: helper-image\n    livenessProbe:\n      httpGet:\n        path: /\n        port: 80\n    readinessProbe:\n      httpGet:\n        path: /\n        port: 80\n```\nIn this example, the `helper-container` runs concurrently with the `main-container` and can be started and stopped independently. The `livenessProbe` and `readinessProbe` are used to ensure that the container is running and healthy.\n\nAlternatively, you can use the `restartPolicy` field to ensure that the container is kept running:\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: my-pod\nspec:\n  containers:\n  - name: main-container\n    image: my-image\n  - name: helper-container\n    image: helper-image\n    restartPolicy: Always\n```\nIn this case, the `helper-container` is treated as a sidecar container and is kept running alongside the `main-container` for the life of the pod.\n\nNote that you can also use the `sidecarContainers` field to specify multiple sidecar containers:\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: my-pod\nspec:\n  containers:\n  - name: main-container\n    image: my-image\n  sidecarContainers:\n  - name: helper-container\n    image: helper-image\n    livenessProbe:\n      httpGet:\n        path: /\n        port: 80\n    readinessProbe:\n      httpGet:\n        path: /\n        port: 80\n```\nThis allows you to specify multiple sidecar containers that run concurrently with the main container.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 13739,
+      "tokens": 4039,
+      "cited": [],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": false,
+      "uncited": true,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/sidecar-containers.md#7",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/init-containers.md#0",
+        "k8s-docs-1.32/content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md#16",
+        "k8s-docs-1.32/content/en/docs/tasks/configure-pod-container/configure-pod-initialization.md#3",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/_index.md#23",
+        "k8s-docs-1.32/content/en/docs/tasks/configure-pod-container/configure-volume-storage.md#1",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/pod-v1.md#71"
+      ],
+      "score": 0.7,
+      "claims": [
+        {
+          "claim": "To run a helper container that starts before the main container and keeps running alongside it for the life of the pod, you can use a sidecar container.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "Sidecar containers run concurrently with the main application container and are active throughout the lifecycle of the pod.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "Sidecar containers support probes to control their lifecycle, unlike init containers.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "The helper-container in the first example can be started and stopped independently of the main-container.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "Setting restartPolicy: Always on an init container makes it a sidecar kept running for the entire lifetime of the Pod.",
+          "supported": true,
+          "source": 5
+        },
+        {
+          "claim": "A sidecar container can be declared using a top-level sidecarContainers field in the Pod spec alongside containers.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "The livenessProbe and readinessProbe fields are used to ensure the helper container is running and healthy.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "The restartPolicy: Always example places helper-container under the containers array, and it is treated as a sidecar.",
+          "supported": false,
+          "source": 0
+        },
+        {
+          "claim": "Sidecar containers start up before the main application Pod and remain running until the Pod is shut down.",
+          "supported": true,
+          "source": 5
+        },
+        {
+          "claim": "The SidecarContainers feature gate is enabled by default in the v1.29 beta.",
+          "supported": true,
+          "source": 5
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 2694
+    },
+    {
+      "id": "q13",
+      "type": "concept",
+      "version": "1.32",
+      "question": "What is the difference between a liveness probe and a readiness probe?",
+      "answer": "A liveness probe determines when to restart a container, while a readiness probe determines when to send traffic to a container. [3]\n\nIn other words, a liveness probe checks if a container is alive and healthy, while a readiness probe checks if a container is ready to receive traffic. [3]\n\nIf a container fails its liveness probe, the kubelet restarts the container. [1]\n\nIf a container fails its readiness probe, the Pod will not receive traffic until the readiness probe succeeds. [2]\n\nReadiness and liveness probes can be used in parallel for the same container, ensuring that traffic does not reach a container that is not ready for it, and that containers are restarted when they fail. [2]\n\nIn some cases, a liveness probe and a readiness probe may be the same, but the existence of the readiness probe in the spec means that the Pod will start without receiving any traffic and only start receiving traffic after the probe starts succeeding. [3]\n\nI don't know based on the provided documentation.",
+      "answer_model": "ollama:llama3.2:3b",
+      "answer_ms": 7785,
+      "tokens": 4029,
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "refusal": false,
+      "mixed_refusal": true,
+      "uncited": false,
+      "sources": [
+        "k8s-docs-1.32/content/en/docs/concepts/configuration/liveness-readiness-startup-probes.md#0",
+        "k8s-docs-1.32/content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md#18",
+        "k8s-docs-1.32/content/en/docs/concepts/workloads/pods/pod-lifecycle.md#34",
+        "k8s-docs-1.32/content/en/docs/tutorials/stateful-application/zookeeper.md#31",
+        "k8s-docs-1.32/content/en/docs/reference/command-line-tools-reference/feature-gates/GRPCContainerProbe.md#0",
+        "k8s-docs-1.32/content/en/docs/reference/kubernetes-api/workload-resources/pod-v1.md#60",
+        "k8s-docs-1.32/content/en/docs/tasks/run-application/run-replicated-stateful-application.md#16"
+      ],
+      "score": 1.0,
+      "claims": [
+        {
+          "claim": "A liveness probe determines when to restart a container, while a readiness probe determines when to send traffic to a container.",
+          "supported": true,
+          "source": 3
+        },
+        {
+          "claim": "A liveness probe checks if a container is alive and healthy, while a readiness probe checks if a container is ready to receive traffic.",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "If a container fails its liveness probe, the kubelet restarts the container.",
+          "supported": true,
+          "source": 1
+        },
+        {
+          "claim": "If a container fails its readiness probe, the Pod will not receive traffic until the readiness probe succeeds.",
+          "supported": true,
+          "source": 4
+        },
+        {
+          "claim": "Readiness and liveness probes can be used in parallel for the same container, ensuring that traffic does not reach a container that is not ready for it, and that containers are restarted when they fail.",
+          "supported": true,
+          "source": 2
+        },
+        {
+          "claim": "A liveness probe and a readiness probe may be the same, but the existence of the readiness probe in the spec means that the Pod will start without receiving any traffic and only start receiving traffic after the probe starts succeeding.",
+          "supported": true,
+          "source": 3
+        }
+      ],
+      "judge": "anthropic:claude-haiku-5-5",
+      "ms": 5192
+    }
+  ]
+}
