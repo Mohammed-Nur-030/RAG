@@ -2,12 +2,14 @@ import argparse
 from collections import Counter
 
 from lib.chunk import CHUNKERS, chunk_all
-from lib.config import LATEST_VERSION, MAX_TOKENS
+from lib.config import LATEST_VERSION, MAX_TOKENS, load_env
 from lib.fetch import fetch_corpus
 from lib.ingest import load_docs
+from lib.pipeline import build_searcher
 
 
 def main() -> None:
+    load_env()   # LLM_PROVIDER, LLM_MODEL, ANTHROPIC_API_KEY from .env (gitignored)
     parser = argparse.ArgumentParser(description="Kubernetes docs RAG CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -42,6 +44,28 @@ def main() -> None:
                              help="search all versions (to measure how many wrong-version results the filter removes)")
     eval_parser.add_argument("--split", choices=["dev", "holdout", "all"], default="dev",
                              help="dev while tuning; holdout only once, at the end")
+
+    answer_parser = subparsers.add_parser("answer", help="Answer a question with cited sources (Day 4)")
+    answer_parser.add_argument("question", type=str)
+    add_chunk_args(answer_parser)
+    add_method_arg(answer_parser)
+    answer_parser.set_defaults(method="hybrid")            # D22: the frozen Day 3 retrieval
+    answer_parser.add_argument("--k", type=int, default=7, help="number of sources (D17: k=7)")
+    answer_parser.add_argument("--version", default=LATEST_VERSION, help=f"default {LATEST_VERSION}")
+    answer_parser.add_argument("--dry-run", action="store_true",
+                               help="print the prompt that would be sent, without calling an LLM")
+
+    faith_parser = subparsers.add_parser("faith", help="Answer golden questions and judge faithfulness (4.2)")
+    add_chunk_args(faith_parser)
+    add_method_arg(faith_parser)
+    faith_parser.set_defaults(method="hybrid")
+    faith_parser.add_argument("--limit", type=int, default=10, help="how many golden questions (LLM calls cost time)")
+    faith_parser.add_argument("--k", type=int, default=7)
+    faith_parser.add_argument("--split", choices=["dev", "holdout", "all"], default="dev")
+
+    serve_parser = subparsers.add_parser("serve", help="Run the HTTP API (4.3)")
+    serve_parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside a container")
+    serve_parser.add_argument("--port", type=int, default=8000)
 
     args = parser.parse_args()
 
@@ -99,6 +123,67 @@ def main() -> None:
                         "chunk_size": args.chunk_size, "overlap": args.overlap}
             print(f"\nsaved {save_results(rows, name, args.limit, args.split, version, settings)}")
 
+        case "answer":
+            from lib.generate import build_prompt
+            from lib.llm import LLMError
+            from lib.pipeline import answer_question
+
+            searcher, name = build_searcher(args)
+            if args.dry_run:
+                chunks = searcher.search_docs(args.question, args.k, args.version)
+                system, user = build_prompt(args.question, chunks, args.version)
+                print(f"\n===== SYSTEM =====\n{system}\n\n===== USER =====\n{user}")
+                words = len(system.split()) + len(user.split())
+                print(f"\n===== {len(chunks)} sources | {words} words (~{int(words * 2.2)} tokens at 2.2 tokens/word, F13) | {name}")
+            else:
+                try:
+                    out = answer_question(searcher, args.question, args.version, args.k)
+                except LLMError as e:
+                    raise SystemExit(f"LLM error: {e}")
+                print(f"\n{out['answer']}\n")
+                print("Sources (* = cited in the answer):")
+                for src in out["sources"]:
+                    mark = "*" if src["cited"] else " "
+                    print(f" {mark}[{src['n']}] {src['title']} / {src['section']} (v{src['version']})")
+                verdict = ("refusal (no citation needed)" if out["refusal"]
+                           else "NO CITATIONS (rule 2 broken)" if out["uncited"]
+                           else f"cites {out['cited']}")
+                if out["mixed_refusal"]:
+                    verdict += " | also tacked on the refusal sentence"
+                if out["invalid"]:
+                    verdict += f" | INVALID source numbers {out['invalid']}"
+                lat = out["latency_ms"]
+                print(f"\ncitations: {verdict}")
+                print(f"{out['model']} | {out['tokens']['input']} in / {out['tokens']['output']} out tokens | "
+                      f"retrieve {lat['retrieve']} ms + generate {lat['generate']} ms")
+
+        case "faith":
+            import json
+            from lib.evaluate import RESULTS_DIR, load_golden
+            from lib.faithfulness import run_faith, summarize
+            from lib.llm import settings
+
+            questions, golden = load_golden(args.split)
+            questions = questions[: args.limit]
+            searcher, name = build_searcher(args)
+            answer_model, judge_model = ":".join(settings("LLM")), ":".join(settings("JUDGE"))
+            print(f"\nfaith | {name} k={args.k} | answers {answer_model} | judge {judge_model} | "
+                  f"{len(questions)} {args.split} questions | golden {golden}")
+            rows = run_faith(searcher, questions, args.k)
+            summary = summarize(rows)
+            print(f"\n  {summary}")
+            RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+            tag = f"{answer_model}_judge-{judge_model}".replace(":", "-").replace("/", "-")
+            path = RESULTS_DIR / f"faith_{tag}_n{len(rows)}_{args.split}.json"
+            path.write_text(json.dumps({"retrieval": name, "k": args.k, "golden_version": golden,
+                                        "answer_model": answer_model, "judge_model": judge_model,
+                                        "summary": summary, "questions": rows}, indent=2))
+            print(f"  saved {path.relative_to(path.parents[2])}  <- read the claims and check 5 verdicts by hand")
+
+        case "serve":
+            import uvicorn
+            uvicorn.run("lib.api:app", host=args.host, port=args.port)
+
         case _:
             parser.print_help()
 
@@ -119,53 +204,6 @@ def add_method_arg(p: argparse.ArgumentParser) -> None:
                    help="bm25/hybrid: remove stop words nowhere / from the query (default, D18) / everywhere")
     p.add_argument("--rerank", choices=["none", "tinybert", "minilm"], default="none",
                    help="re-sort the top 20 with a cross-encoder (lesson 3.3)")
-
-
-def build_searcher(args):
-    """Chunk with the given settings, then build the searcher for `args.method`.
-    Returns the searcher and the run name, e.g. "structured_175_o20" (dense) or
-    "bm25_structured_175_o20", used in the results filenames so runs never overwrite.
-    Imported here, not at the top, so `fetch`/`ingest`/`chunk` don't load torch."""
-    from lib.embed import ChunkSearch, embed_text
-
-    if args.chunk_size is None:                   # D17 baseline for structured
-        args.chunk_size = 180 if args.strategy == "naive" else 175
-    if args.overlap is None:
-        args.overlap = 30 if args.strategy == "naive" else 20
-    name = f"{args.strategy}_{args.chunk_size}_o{args.overlap}"
-
-    docs, _, _ = load_docs()
-    chunks = chunk_all(docs, args.strategy, chunk_size=args.chunk_size, overlap=args.overlap)
-
-    method = getattr(args, "method", "dense")
-    bm25 = None
-    if method in ("bm25", "hybrid"):
-        from lib.bm25 import BM25Search
-        # Same text dense reads: title / section header + chunk text (your design).
-        # No cache: building the index takes about a second, so a cache isn't worth it.
-        bm25 = BM25Search(chunks, embed_text, args.stop_words)
-        print(f"bm25 (stop words: {args.stop_words}): index built, {len(bm25.postings)} distinct terms")
-        if method == "bm25":
-            prefix = "bm25" if args.stop_words == "keep" else f"bm25-stop-{args.stop_words}"
-            return with_rerank(args, bm25, f"{prefix}_{name}")
-
-    dense = ChunkSearch()
-    print(f"{name}: {dense.load_or_create_chunk_embeddings(chunks, name)}")
-    searcher, run_name = dense, name
-    if method == "hybrid":
-        from lib.hybrid import HybridSearch
-        searcher, run_name = HybridSearch(dense, bm25), f"hybrid-stop-{args.stop_words}_{name}"
-    return with_rerank(args, searcher, run_name)
-
-
-def with_rerank(args, searcher, run_name):
-    """Wrap any searcher in the cross-encoder when --rerank is set (lesson 3.3)."""
-    if getattr(args, "rerank", "none") == "none":
-        return searcher, run_name
-    from lib.embed import embed_text
-    from lib.rerank import RerankSearch
-    print(f"rerank: {args.rerank} on the top 20")
-    return RerankSearch(searcher, args.rerank, embed_text), f"{run_name}+rerank-{args.rerank}"
 
 
 if __name__ == "__main__":
