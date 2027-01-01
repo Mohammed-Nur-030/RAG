@@ -1,7 +1,7 @@
 # Settings for the chart. Templates read these as {{ .Values.<path> }}.
 # Numbers come from D25 (measured in Docker).
 
-replicaCount: 1
+replicaCount: 2            # two pods: one can die (or roll) while the other serves
 
 image:
   repository: localhost:5001/k8s-rag   # the local registry next to kind (deploy/kind-up.sh)
