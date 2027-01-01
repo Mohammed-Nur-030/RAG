@@ -27,6 +27,8 @@ async def lifespan(app: FastAPI):
     searcher, name = build_searcher(default_settings())
     STATE.update(searcher=searcher, name=name,
                  versions=sorted({c["version"] for c in searcher.dense.chunks}))
+    from lib.llm import warm_up
+    print(f"llm: {warm_up()}")   # create the client now, not on the first user's request
     yield
     STATE.clear()
 

@@ -5,12 +5,16 @@ replicaCount: 2            # two pods: one can die (or roll) while the other ser
 
 image:
   repository: localhost:5001/k8s-rag   # the local registry next to kind (deploy/kind-up.sh)
-  tag: "0.1"               # exactly the tag you built and loaded (k8s-rag:0.1). Never "latest" on kind (see 4.5a)
+  tag: "0.2"               # a new tag for every build: same-tag rebuilds are never picked up
   pullPolicy: IfNotPresent # use the local copy in the node; only pull if it's missing
 
 # Plain (non-secret) settings -> environment variables in the pod.
 env:
   LLM_PROVIDER: anthropic  # no GPU in kind: answers come from Claude Haiku 5.5 (D25)
+  # Traces -> Jaeger in namespace `observability`. Cross-namespace DNS:
+  # <service>.<namespace>.svc.cluster.local, resolved by CoreDNS. 4318 = OTLP over HTTP.
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger.observability.svc.cluster.local:4318
+  OTEL_SERVICE_NAME: k8s-rag
 
 # The Secret you created in 4.5b. Its keys (ANTHROPIC_API_KEY) become env variables.
 secretName: rag-llm

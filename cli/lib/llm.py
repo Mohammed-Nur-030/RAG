@@ -6,6 +6,7 @@
 The rest of the code only calls complete(system, user), so switching provider is a config
 change, not a code change. Settings come from the environment (or .env, see config.load_env).
 """
+import functools
 import json
 import os
 import time
@@ -107,12 +108,30 @@ def _claude_schema(schema):
     return schema
 
 
-def _anthropic(system: str, user: str, model: str, schema: dict | None = None) -> tuple[str, int, int]:
+@functools.cache
+def _claude_client():
+    """ONE client per process, reused by every call (Day 5 T1 trace: a new client per call cost
+    ~1 s inside `generate`: the SDK import + a fresh HTTPS/TLS connection every time).
+    The client keeps its connection pool open, so later calls skip the handshake."""
     import anthropic   # imported here so the Ollama path doesn't need the SDK
+    return anthropic.Anthropic()   # reads ANTHROPIC_API_KEY from the environment
+
+
+def warm_up() -> str:
+    """Create the LLM client before the first request (called from the API's startup)."""
+    provider, model = settings("LLM")
+    if provider == "anthropic" and os.environ.get("ANTHROPIC_API_KEY"):
+        _claude_client()
+        return f"{provider}:{model} client ready"
+    return f"{provider}:{model} (no warm-up needed)"
+
+
+def _anthropic(system: str, user: str, model: str, schema: dict | None = None) -> tuple[str, int, int]:
+    import anthropic   # cheap after the first time: Python caches imported modules
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMError("LLM_PROVIDER=anthropic needs ANTHROPIC_API_KEY in .env (from the Claude Console).")
-    client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY from the environment
+    client = _claude_client()
     try:
         response = client.messages.create(
             model=model,
