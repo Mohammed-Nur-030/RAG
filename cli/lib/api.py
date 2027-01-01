@@ -10,11 +10,13 @@ a query takes milliseconds + the LLM call.
 """
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
 from lib.config import LATEST_VERSION, load_env
 from lib.llm import LLMError
+from lib.metrics import ANSWERS, REQUEST_SECONDS
 from lib.pipeline import answer_question, build_searcher, default_settings
 from lib.tracing import setup_tracing
 
@@ -40,7 +42,7 @@ app = FastAPI(title="K8s Docs RAG", version="0.1.0", lifespan=lifespan)
 load_env()
 print(f"tracing: {setup_tracing()}")
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor  # noqa: E402
-FastAPIInstrumentor.instrument_app(app, excluded_urls="healthz")
+FastAPIInstrumentor.instrument_app(app, excluded_urls="healthz,metrics")   # scrapes every 30 s: not traced
 
 
 class Query(BaseModel):
@@ -77,13 +79,21 @@ def healthz() -> dict:
     return {"status": "ok", "retrieval": STATE.get("name"), "versions": STATE.get("versions")}
 
 
+@app.get("/metrics")
+def metrics() -> Response:
+    """Prometheus scrapes this: current values of every counter and histogram, as plain text."""
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
 @app.post("/query", response_model=Answer)
 def query(q: Query) -> dict:
     # A plain `def`, not `async def`: retrieval and the LLM call block, so FastAPI runs
     # this in its thread pool and the server keeps accepting other requests meanwhile.
     if q.version not in STATE["versions"]:
         raise HTTPException(400, f"unknown version {q.version!r}; indexed: {STATE['versions']}")
-    try:
-        return answer_question(STATE["searcher"], q.question, q.version, q.k)
-    except LLMError as e:
-        raise HTTPException(503, f"LLM unavailable: {e}") from e
+    with REQUEST_SECONDS.time():          # observes the duration even if an error is raised
+        try:
+            return answer_question(STATE["searcher"], q.question, q.version, q.k)
+        except LLMError as e:
+            ANSWERS.labels("error").inc()
+            raise HTTPException(503, f"LLM unavailable: {e}") from e

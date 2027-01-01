@@ -76,6 +76,7 @@ def answer_question(searcher, question: str, version: str = LATEST_VERSION, k: i
     from lib.evaluate import doc_path
     from lib.generate import build_prompt, check_citations
     from lib.llm import complete
+    from lib.metrics import ANSWERS, STAGE_SECONDS, TOKENS
 
     start = time.perf_counter()
     # One parent span per question. Under FastAPI it becomes a child of the HTTP request span.
@@ -89,6 +90,7 @@ def answer_question(searcher, question: str, version: str = LATEST_VERSION, k: i
             chunks = searcher.search_docs(question, k, version)
             s.set_attribute("rag.sources", len(chunks))
         retrieve_ms = (time.perf_counter() - start) * 1000
+        STAGE_SECONDS.labels("retrieve").observe(retrieve_ms / 1000)
 
         system, user = build_prompt(question, chunks, version)
         with tracer.start_as_current_span("generate") as s:   # an LLMError is recorded on this span
@@ -97,11 +99,16 @@ def answer_question(searcher, question: str, version: str = LATEST_VERSION, k: i
             s.set_attribute("llm.model", result.model)
             s.set_attribute("llm.tokens.input", result.input_tokens)
             s.set_attribute("llm.tokens.output", result.output_tokens)
+        STAGE_SECONDS.labels("generate").observe(result.ms / 1000)
+        TOKENS.labels("input", result.model).inc(result.input_tokens)
+        TOKENS.labels("output", result.model).inc(result.output_tokens)
 
         check = check_citations(result.text, len(chunks))
         span.set_attribute("rag.refusal", check["refusal"])
         span.set_attribute("rag.uncited", check["uncited"])
         span.set_attribute("rag.cited_count", len(check["cited"]))
+        outcome = "refusal" if check["refusal"] else "uncited" if check["uncited"] else "answered"
+        ANSWERS.labels(outcome).inc()
     return {
         "answer": result.text,
         "sources": [
