@@ -1,0 +1,30 @@
+# What `docker build .` must NOT send to the builder (the build context).
+# Same syntax as .gitignore; a line starting with ! re-includes a path excluded above it.
+
+# 1. Secrets: never in an image. The key is passed at run time (--env-file / a Kubernetes Secret).
+.env
+.env.*
+!.env.example
+
+# 2. Local Python environment: built for macOS, useless in a Linux image, ~1 GB.
+.venv/
+**/__pycache__/
+**/*.pyc
+
+# 3. Not part of the app. Course material must never leave this machine.
+.git/
+ch-*/
+boot.dev/
+reports/
+eval/results/
+PROJECT_PLAN.md
+DECISIONS.md
+FAILURES.md
+
+# 4. Docs: keep the content, drop the git history inside each download (~247 MB).
+data/*/.git/
+
+# 5. Embeddings: only the setting the app loads (D22: structured 175/o20, 48 MB of 529 MB).
+cache/*
+!cache/structured_175_o20_embeddings.npy
+!cache/structured_175_o20_metadata.json
