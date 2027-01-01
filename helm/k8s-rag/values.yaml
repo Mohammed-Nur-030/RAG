@@ -4,7 +4,7 @@
 replicaCount: 1
 
 image:
-  repository: k8s-rag
+  repository: localhost:5001/k8s-rag   # the local registry next to kind (deploy/kind-up.sh)
   tag: "0.1"               # exactly the tag you built and loaded (k8s-rag:0.1). Never "latest" on kind (see 4.5a)
   pullPolicy: IfNotPresent # use the local copy in the node; only pull if it's missing
 

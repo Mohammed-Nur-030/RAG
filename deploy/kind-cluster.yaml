@@ -1,0 +1,10 @@
+# kind cluster for the RAG project. Created by deploy/kind-up.sh.
+# The patch makes containerd read per-registry config from /etc/containerd/certs.d,
+# so the node can pull from the local registry (localhost:5001) instead of `kind load`.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: rag
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.cri.v1.images".registry]
+      config_path = "/etc/containerd/certs.d"

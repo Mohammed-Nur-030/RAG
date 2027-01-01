@@ -1,0 +1,24 @@
+# ArgoCD Application: "keep namespace `rag` equal to helm/k8s-rag on main".
+# Applied once by hand (kubectl apply -f); from then on, git drives the cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k8s-rag
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Mohammed-Nur-030/RAG.git
+    targetRevision: main
+    path: helm/k8s-rag
+    helm:
+      releaseName: rag           # keeps resource names (Deployment/Service "rag") as before
+  destination:
+    server: https://kubernetes.default.svc   # this same cluster
+    namespace: rag
+  syncPolicy:
+    automated:
+      prune: true                # removed from git -> removed from the cluster
+      selfHeal: true             # changed by hand in the cluster -> changed back to git
+    syncOptions:
+      - CreateNamespace=true
